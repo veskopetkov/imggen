@@ -23,3 +23,8 @@ RUN set -eux; \
 
 # --- point ComfyUI at the network volume ---
 COPY extra_model_paths.yaml /comfyui/extra_model_paths.yaml
+
+# --- simple-parameter handler (prompt / negative_prompt / size / lora) wrapping the stock handler ---
+RUN mv /handler.py /base_handler.py
+COPY build_workflow.py /build_workflow.py
+COPY handler.py /handler.py
