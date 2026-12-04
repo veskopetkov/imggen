@@ -31,5 +31,4 @@ def handler(job):
     return base_handler.handler(new_job)
 
 
-if __name__ == "__main__":
-    runpod.serverless.start({"handler": handler})
+runpod.serverless.start({"handler": handler})
