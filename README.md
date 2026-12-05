@@ -27,6 +27,8 @@ Volume layout:
 ```
 
 - `prompt` required. `negative_prompt` optional; negatives only work when `cfg` > 1, so giving one sets `cfg` to 1.5 unless you pass `cfg`.
-- `size` is megapixels: `2` (1168x1712), `4` (1696x2480, default) or `8` (2336x3424, untested, needs lots of VRAM). Portrait.
+- `size` is megapixels: `2`, `4` (default) or `8`.
+- `aspect`: `3:4` (default, phone-photo ratio; 8MP is 2464x3280), `2:3` (taller, can look elongated in closeups), `1:1`, or landscape `4:3` / `3:2`.
+- `shift` (default 1.45): higher values steady the structure but make skin smoother/plastic.
 - `lora` is the file name without `.safetensors` (anything in `models/loras` on the volume). Omit for no LoRA.
 - Passing a full `"workflow"` (API format) still works and bypasses the above.

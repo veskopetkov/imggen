@@ -3,7 +3,9 @@
 Input (all JSON):
   prompt           string, required
   negative_prompt  string, optional (needs cfg > 1; defaults cfg to 1.5 when given)
-  size             2 | 4 | 8   megapixels, default 4 (portrait)
+  size             2 | 4 | 8   megapixels, default 4
+  aspect           3:4 (default) | 2:3 | 1:1 | 4:3 | 3:2
+  shift            float, default 1.45 (higher = steadier structure but smoother skin)
   lora             LoRA file name without extension, optional
   lora_strength    float, default 0.95
   seed             int, optional
