@@ -1,6 +1,6 @@
 # Krea2 (BigLoveKreaLife3 GGUF) ComfyUI worker for RunPod serverless.
 # Models/LoRAs are NOT baked in: they live on a network volume mounted at /runpod-volume.
-FROM runpod/worker-comfyui:5.11.0-base
+FROM runpod/worker-comfyui:5.10.0-base
 
 # --- ComfyUI: pin to the commit used locally (has the Krea2 nodes; the base image ships 0.34.0) ---
 ARG COMFYUI_COMMIT=4d988b647853f587173728cfda163d1f77501102
