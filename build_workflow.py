@@ -9,14 +9,14 @@ VAE = "qwen_image_vae.safetensors"
 
 # (aspect, megapixels) -> (width, height). All multiples of 16. Portrait; landscape aspects swap them.
 PORTRAIT = {
-    "3:4": {2: (1232, 1632), 4: (1728, 2304), 8: (2464, 3280)},   # phone-photo ratio, default
-    "2:3": {2: (1168, 1712), 4: (1696, 2480), 8: (2336, 3424)},   # tall, can look elongated in closeups
-    "1:1": {2: (1408, 1408), 4: (2000, 2000), 8: (2832, 2832)},
+    "3:4": {2: (1232, 1632), 4: (1728, 2304), 8: (2464, 3280), 12: (3008, 4000), 16: (3456, 4608)},   # phone-photo ratio, default
+    "2:3": {2: (1168, 1712), 4: (1696, 2480), 8: (2336, 3424), 12: (2832, 4240), 16: (3264, 4896)},   # tall, can look elongated in closeups
+    "1:1": {2: (1408, 1408), 4: (2000, 2000), 8: (2832, 2832), 12: (3472, 3472), 16: (4000, 4000)},
 }
 LANDSCAPE = {"4:3": "3:4", "3:2": "2:3"}
 ASPECTS = list(PORTRAIT) + list(LANDSCAPE)
 DEFAULT_ASPECT = "3:4"
-SIZE_MPS = (2, 4, 8)
+SIZE_MPS = (2, 4, 8, 12, 16)
 
 
 def dims(size, aspect):
@@ -45,9 +45,9 @@ def build(params, loras=None):
     try:
         size = int(params.get("size", 4))
     except (TypeError, ValueError):
-        return None, "'size' must be 2, 4 or 8 (megapixels)"
+        return None, "'size' must be 2, 4, 8, 12 or 16 (megapixels)"
     if size not in SIZE_MPS:
-        return None, "'size' must be 2, 4 or 8 (megapixels)"
+        return None, "'size' must be 2, 4, 8, 12 or 16 (megapixels)"
     aspect = params.get("aspect") or DEFAULT_ASPECT
     if aspect not in ASPECTS:
         return None, f"'aspect' must be one of: {', '.join(ASPECTS)}"
